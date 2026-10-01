@@ -1,4 +1,4 @@
-# Chat Cards
+# Compact Abilities
 
 Two smaller features, both about the system's own cards rather than the log around them.
 
@@ -12,9 +12,9 @@ The system ships a full dark palette. It declares it with:
 
 That reads as "apply inside a dark themed element, but stop at the next themed element". The trouble is that Foundry puts **`themed` and the theme class on the same chat sidebar element**, so the scope ends exactly where it begins and the palette never reaches the cards inside.
 
-Foundry also has two independent theme settings, Applications and Interface, so the chat can end up reading the light palette while the rest of the interface is dark. The chat log carries `theme-light` even then, which is worth knowing before debugging anything else in that log.
+Foundry also has two independent theme settings, Applications and Interface. `body` carries the Applications theme, while the sidebar, the chat and any popped out chat carry the Interface theme. The chat log itself is marked `theme-light` in every theme, which is worth knowing before debugging anything else in that log.
 
-This module redeclares the same tokens on the chat containers with a plain selector, resolving them with `light-dark()` against the `color-scheme` Foundry already sets. Because it works through the tokens rather than restyling components, panels other modules add to those cards are covered too, including the Draw Steel: Target Damage panel.
+This module redeclares the dark tokens on the chat cards whenever they sit inside a `.theme-dark` element below `body`, so the Interface theme alone decides the cards. Up to 1.0.0.1 a dark `body` counted too, which turned the cards dark inside a light sidebar whenever Applications was dark and Interface was light. Because it works through the tokens rather than restyling components, panels other modules add to those cards are covered too, including the Draw Steel: Target Damage panel.
 
 ## Folding a card
 

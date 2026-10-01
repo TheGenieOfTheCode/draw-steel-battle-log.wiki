@@ -2,4 +2,5 @@
 
 - [Home](Home)
 - [Turn Markers](Turn-Markers)
-- [Chat Cards](Chat-Cards)
+- [Compact Abilities](Compact-Abilities)
+- [Clean Comms](Clean-Comms)
