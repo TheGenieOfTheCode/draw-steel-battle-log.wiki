@@ -7,17 +7,19 @@ Notes on how this module works and why it is built the way it is. The [README](h
 - **[Turn Markers](Turn-Markers)** covers why the markers are drawn into the log rather than posted to it, how the Director decides where a line lands, and some annoying problems I ran into along the way.
 - **[Compact Abilities](Compact-Abilities)** covers the theme fix, why it is needed at all, and how folding a card works.
 - **[Clean Comms](Clean-Comms)** covers the Speaking As row, one line messages, joining messages and highlighting names, and how a typed message's speaker gets changed.
+- **[Resource Log](Resource-Log)** covers what gets logged and how a line reads, merging, who sees what, where the automatic numbers come from, and the problems that came up.
 
 ## The shape of it
 
-The module does four things.
+The module does five things.
 
 1. It records where each turn, round and fight began, and draws lines into the chat log at those points. Nothing is posted and nothing is written onto anybody's messages.
 2. It redeclares the system's dark palette on the chat containers, so the cards follow your theme instead of a quirk of how the system scoped its own CSS.
 3. It lets you fold an ability card down to its name, and remembers that choice per person.
 4. It turns typed messages into single lines with the speaker's portrait, lets you choose who you speak as, and highlights the names people mention.
+5. It records every change to a creature's resources during a fight, and draws a line for each into the chat log where it happened, the same way as the turn markers.
 
-Everything a player sees is theirs alone, apart from the record of where the turns fell, which the Director keeps on everybody's behalf.
+Everything a player sees is theirs alone, apart from the record of where the turns fell and the Resource Log, which the Director keeps on everybody's behalf.
 
 ## History
 

@@ -54,14 +54,24 @@ The theme draws a 2px coloured border around every card, and its rule outranks a
 
 ## Highlighting Names
 
-When a typed message names somebody, the name turns bold with their portrait in front. Click the portrait to find their token.
+When a typed message names somebody in the party, the name turns bold with their portrait in front. Click the portrait to find their token.
 
 The names it looks for:
 
 - Players.
-- Tokens on the current scene, except hidden ones.
+- Heroes and player owned tokens on the current scene, except hidden ones, so a companion or retainer counts.
 - Hero actors.
 - The first names of heroes on the scene, so "Agatha" finds Agatha Pinwhistle.
+
+Monsters are left alone. Most of them are unlinked and come in groups, so "Goblin Sniper" in a sentence can't say which of the four on the board is meant, and highlighting every monster name would mostly be noise.
+
+### Mentioning your targets
+
+To mention a monster, target it. The crosshair beside the Speaking As row puts a link to each of your targets into the message at the cursor, and typing `@targets` anywhere in a message does the same when it is sent. The crosshair is greyed out while you have no targets.
+
+Each link is Foundry's own `@UUID[Scene.<id>.Token.<id>]{Name}`, so the message stores the exact token, not just its name. The links are drawn as mentions like any other name, and clicking one pings that very token, even with four Goblin Snipers on the board. A link to a token that has since been deleted stays a plain broken link.
+
+The chat input is a ProseMirror editor whose editor object is private, so the crosshair keeps the editor focused on mousedown and inserts the links as typed text. `@targets` is swapped for the links in `preCreateChatMessage`, which is why it works in any kind of typed message.
 
 First names come from the heroes' tokens rather than the hero actors, because an actor's name doesn't have to be the character's name and a token's usually is.
 

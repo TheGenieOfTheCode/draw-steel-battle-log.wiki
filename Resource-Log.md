@@ -1,0 +1,91 @@
+# Resource Log
+
+The Resource Log puts a one line entry in chat for every change to a creature's resources, right where it happened, so a fight can be read back afterwards: who took what, who spent what, and where the Malice went.
+
+<div align="center">
+  <table>
+    <tr>
+      <td><img src="https://raw.githubusercontent.com/TheGenieOfTheCode/draw-steel-battle-log/main/images/resource-log-heroic-dark.png" alt="A round in the chat log in the dark theme. Malice rises from 0 to 6 at the start of combat, Khorisa gains 3 Piety at the start of her turn, then spends 3 on Judgment's Hammer, and the Goblin Underboss loses 11 Stamina to holy damage." width="300"></td>
+      <td><img src="https://raw.githubusercontent.com/TheGenieOfTheCode/draw-steel-battle-log/main/images/resource-log-heroic-light.png" alt="The same round in the light theme" width="300"></td>
+    </tr>
+    <tr>
+      <td><img src="https://raw.githubusercontent.com/TheGenieOfTheCode/draw-steel-battle-log/main/images/resource-log-malice-dark.png" alt="A goblin squad's turn in the dark theme. The Director spends 5 Malice on Tiny Stabs, and three heroes lose 2, 1 and 1 Stamina." width="300"></td>
+      <td><img src="https://raw.githubusercontent.com/TheGenieOfTheCode/draw-steel-battle-log/main/images/resource-log-malice-light.png" alt="The same turn in the light theme" width="300"></td>
+    </tr>
+  </table>
+</div>
+
+## What gets logged
+
+- Stamina and Temporary Stamina, including a squad's shared Stamina pool.
+- Heroic Resources, under the class's own name: Piety, Ferocity, Clarity and so on.
+- Surges.
+- Recoveries.
+- Malice and Hero Tokens.
+
+Only during combat, unless the Director turns on **Log Outside of Combat**. Spending a Recovery is the exception and is logged either way.
+
+## Reading a line
+
+From left to right: the creature's portrait and name, a token for the resource, the change, the damage type for damage, and the value before and after.
+
+Names are shown in full and only shortened when they don't fit. A hero is shortened to their first name. A monster drops the word that most monsters in the fight share, so "Goblin Underboss" becomes "Underboss" in a fight full of goblins, never "Goblin".
+
+Damage shows its type's icon. When immunity or weakness changed a hit, the damage that came in is struck through in front of what was actually lost, and hovering the number shows how much each one took off or added. A hit immunity soaked completely shows as a struck number and a 0, marked "Immune". That one only appears when the Director applied the damage: nothing changes on the token, so the only place the hit can be seen is on the client that applied it, and only the Director's records.
+
+When a hit breaks through Temporary Stamina into Stamina, it's one line, with a small shield on the Stamina token, and the split is in the tooltip.
+
+A Recovery line shows the Stamina it healed.
+
+Squad minions share one Stamina pool, so their lines name the minion that was hit.
+
+## Where the numbers came from
+
+Some changes are worked out by the system rather than typed in by anybody, and for those, hovering the number shows the sum:
+
+- Malice at the start of combat: the heroes' average Victories, rounded down, then the first round's gain. These are two separate writes in the system, but they show as one line.
+- Malice at the start of each round: the round number plus the heroes still standing.
+- Malice clearing when the fight ends. The system does this as the combat is deleted, after it has stopped counting as a combat, so Battle Log logs Malice changes it can explain even then.
+- A hero's Heroic Resource at the start of their turn: the class's roll and its result.
+
+A change somebody made by hand has no sum, and if one merges into a line that had one, the sum is dropped rather than left wrong.
+
+## Merging
+
+Changes to the same thing by the same person, within eight seconds and in the same turn, merge into one line. Taking 5, then 3, then 2 damage in quick succession is one line of 10. The line moves down below the newest message when it merges, so it stays where the last change happened.
+
+Hero Token spends never merge. Gifts merge with gifts. A Stamina gain within four seconds of spending a Recovery joins the Recovery's line as its heal.
+
+## Who sees what
+
+Players only see how much a monster's Stamina changed, not what it was before or after. The Director can turn on **Show Monster Stamina to Players** to show them the full numbers. Everything else, players see in full.
+
+The heart beside Export Chat Log hides the log for you, and only for you. Pressed means hidden.
+
+Hovering a line gives the Director two buttons: hide it from the players, or delete it.
+
+## Hero Token cards and start of turn rolls
+
+The system posts a chat card every time a Hero Token is given or spent, and a roll every time a hero gains their Heroic Resource at the start of their turn. With the Resource Log on, both say the same thing twice.
+
+- **Replace Hero Token Cards** stops those cards being posted. The line shows who spent the token and on what, for example "Barsina · Gain Surges".
+- **Hide Start of Turn Rolls** keeps the roll messages but hides them. The line's tooltip shows the roll, and turning the setting off brings every one of them back.
+
+Both are on by default.
+
+## How it works
+
+Nothing is posted. The Director records each change into a world setting, capped at the last 600 lines, and every client draws the lines into its own chat log, the same way the [turn markers](Turn-Markers) are drawn. Turning the module off leaves nothing behind, though it also means the lines aren't in Export Chat Log.
+
+Each line remembers the message it came after and the turn that was going on, so it lands after that turn's marker and folds away with it. A folded turn's count includes its log lines. A round with only log lines in it still counts as having something in it.
+
+Deleting a message moves its lines up to the message before it. Clearing the chat clears the log too.
+
+The tokens and damage type icons come from [Draw Steel: CTLib](https://github.com/TheGenieOfTheCode/draw-steel-ctlib/wiki/Damage-Types-and-Resource-Tokens), so other modules can use the same ones.
+
+## Some annoying problems I ran into
+
+- **Damage arrives without a type.** The system writes a Stamina loss through `modifyTokenAttribute`, which only knows the new number. So Battle Log wraps the system's `takeDamage`, notes the type and amount there, and passes them along to the Stamina update in `preUpdateActor`.
+- **Malice is set twice at the start of combat.** `startCombat` sets it to the average Victories before the combat counts as started, and the first round then adds to it. The first write looked like it happened outside combat and wasn't logged, so the line read 1 → 6 instead of 0 → 6. Battle Log now notes when a combat is starting and folds both writes into one line.
+- **Clearing an empty chat clears nothing.** With only log lines left, Clear Chat Log has no messages to delete, so no deletion hook ever fires. Battle Log wraps the delete itself and clears the log whenever everything is deleted.
+- **Every Hero Token change posts a card.** That put a message between two quick +1s and split them into two lines, so a merge now moves the line below the newest message instead of refusing to cross it.
