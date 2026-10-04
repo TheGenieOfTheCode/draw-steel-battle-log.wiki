@@ -5,3 +5,4 @@
 - [Compact Abilities](Compact-Abilities)
 - [Clean Comms](Clean-Comms)
 - [Resource Log](Resource-Log)
+- [Effect Log](Effect-Log)
