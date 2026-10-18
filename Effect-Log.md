@@ -77,6 +77,6 @@ effect.delete({ ctlib: { endReason: "cleansed" } });
 
 ## Some annoying problems I ran into
 
-- **A successful save doesn't delete the effect.** The system marks it expired and keeps it until the fight ends, and the saving throw's chat card arrives just after. So an end line waits a few seconds for that card, turns into "saved" if one comes, and moves below it so it reads in order. The card is meant to say which effect it was for, but that link is lost when the roll is posted, so Battle Log matches it by the creature who rolled, and only against effects that end on a save.
+- **A successful save doesn't delete the effect.** The system marks it expired and keeps it until the fight ends, and the saving throw's chat message arrives just after. So an end line waits a few seconds for that message, turns into "saved" if one comes, and moves below it so it reads in order. The message is meant to say which effect it was for, but that link is lost when the roll is posted, so Battle Log matches it by the creature who rolled, and only against effects that end on a save.
 - **Expired effects are deleted at the end of combat with no explanation.** Those deletes would read as a second end for something that already ended, so an effect that already expired is never logged again when it's deleted.
 - **Re-applying a condition is a delete followed by a create.** Without catching that, re-applying Slowed read as "Slowed removed" then "Slowed" straight after.

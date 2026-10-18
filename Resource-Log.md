@@ -79,14 +79,14 @@ Hovering a line gives the Director two buttons: hide it from the players, or del
 
 Some chat messages only announce a resource change, which the log already shows. With the Resource Log on, those say the same thing twice.
 
-- **Replace Hero Token Cards** hides the system's card when a Hero Token is given or spent. The line shows who spent the token and on what, for example "Barsina · Gain Surges".
-- **Hide Resource Gain Rolls** hides the roll for a hero's Heroic Resource at the start of their turn, the Gain links for Heroic Resource and Surges, and the gain cards from Draw Steel - Resources UI. Hovering the number shows the roll or the reason.
+- **Replace Hero Token Messages** hides the system's message when a Hero Token is given or spent. The line shows who spent the token and on what, for example "Barsina · Gain Surges".
+- **Hide Resource Gain Rolls** hides the roll for a hero's Heroic Resource at the start of their turn, the Gain links for Heroic Resource and Surges, and the gain messages from Draw Steel - Resources UI. Hovering the number shows the roll or the reason.
 
 Both are on by default.
 
 A hidden message comes back whenever its line doesn't show: with the logs hidden, with the line hidden or deleted, or when nothing was logged, outside of combat for example. A line remembers the messages it stands in for, so deleting one of them takes its share off the line, or removes the line if nothing is left.
 
-When Resources UI's own undo button takes a gain back, through [Draw Steel: Combat Tools](https://github.com/TheGenieOfTheCode/draw-steel-combat-tools), the resource is refunded and its card is deleted, which removes the line with it.
+When Resources UI's own undo button takes a gain back, through [Draw Steel: Combat Tools](https://github.com/TheGenieOfTheCode/draw-steel-combat-tools), the resource is refunded and its message is deleted, which removes the line with it.
 
 ## How it works
 
@@ -103,8 +103,8 @@ The tokens and damage type icons come from [Draw Steel: CTLib](https://github.co
 - **Damage arrives without a type.** The system writes a Stamina loss through `modifyTokenAttribute`, which only knows the new number. So Battle Log wraps the system's `takeDamage`, notes the type and amount there, and passes them along to the Stamina update in `preUpdateActor`.
 - **Malice is set twice at the start of combat.** `startCombat` sets it to the average Victories before the combat counts as started, and the first round then adds to it. The first write looked like it happened outside combat and wasn't logged, so the line read 1 → 6 instead of 0 → 6. Battle Log now notes when a combat is starting and folds both writes into one line.
 - **Clearing an empty chat clears nothing.** With only log lines left, Clear Chat Log has no messages to delete, so no deletion hook ever fires. Battle Log wraps the delete itself and clears the log whenever everything is deleted.
-- **Lines that moved made the log hard to read.** For a while a merge moved the line down below the newest message, so two quick +1s with a Hero Token card between them stayed one line. In practice lines kept jumping while you were reading, so now they only merge back to back and never move.
-- **The system's Stamina update doesn't know who dealt the damage.** Battle Log takes the dealer from wherever it can find one: the message behind the system's Apply button, the record Draw Steel: Target Damage keeps on its card (filled in just after the damage lands), and a `dsbl.source` option that other modules pass along with the damage (see below).
+- **Lines that moved made the log hard to read.** For a while a merge moved the line down below the newest message, so two quick +1s with a Hero Token message between them stayed one line. In practice lines kept jumping while you were reading, so now they only merge back to back and never move.
+- **The system's Stamina update doesn't know who dealt the damage.** Battle Log takes the dealer from wherever it can find one: the message behind the system's Apply button, the record Draw Steel: Target Damage keeps on its message (filled in just after the damage lands), and a `dsbl.source` option that other modules pass along with the damage (see below).
 
 ## For module developers
 

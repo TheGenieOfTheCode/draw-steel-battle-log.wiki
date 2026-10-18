@@ -1,6 +1,6 @@
 # Clean Comms
 
-Clean Comms is four features for the messages people type, as opposed to the cards the system posts. Each one is its own setting, and each person chooses for themselves.
+Clean Comms is four features for user chat messages, the ones people type, as opposed to the chat messages the system posts. Each one is its own setting, and each person chooses for themselves.
 
 <div align="center">
   <table>
@@ -44,13 +44,13 @@ Click a portrait to ping that token. Hovering one highlights the token on the bo
 
 Foundry outlines an out of character message in its author's colour and leaves everything else grey. Here a message spoken as a character is outlined in the colour of that character's player: the user it is assigned to, then a player who owns it, then whoever sent it. So a hero's lines carry their player's colour even when the Director types them, and a monster's carry the Director's.
 
-Only plain messages change. Anything with a roll, a flavor line, an embed, a table or a button keeps its card.
+Only plain messages change. Anything with a roll, a flavor line, an embed, a table or a button is left as it is.
 
 ## Joining Messages
 
 When the same speaker sends several messages in a row, less than ten minutes apart, they share one box and only the first shows the name and portrait. Emotes always start a box of their own, and a whisper never joins a spoken line.
 
-The theme draws a 2px coloured border around every card, and its rule outranks a plain one, so the join removes that border at the seam with `!important`.
+The theme draws a 2px coloured border around every message, and its rule outranks a plain one, so the join removes that border at the seam with `!important`.
 
 ## Highlighting Names
 

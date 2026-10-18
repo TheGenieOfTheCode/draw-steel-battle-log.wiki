@@ -52,11 +52,11 @@ A turn shows the roster it had when it began. A squad that loses minions later s
 
 **`pointer-events` is inherited, and something above the chat log sets it to `none`** so the empty chat column does not swallow clicks meant for the canvas. Messages take it back with `pointer-events: all`. Anything else put in the log has to do the same or it is invisible to the mouse: `elementFromPoint` over a marker returned `CANVAS`.
 
-**Markers are `li.message`, never `chat-message`.** Scrolling into the top of the log makes Foundry pin the view to the first `li.message` it finds, in `#onScrollLog`. A marker above that point could be scrolled to and never seen: `scrollTop = 0` settled at 155 pixels. As an `li.message` the pin lands on the marker instead. `chat-message` is the class that draws a card, and every other `.message` lookup in that log also asks for a `data-message-id`, which a marker does not have.
+**Markers are `li.message`, never `chat-message`.** Scrolling into the top of the log makes Foundry pin the view to the first `li.message` it finds, in `#onScrollLog`. A marker above that point could be scrolled to and never seen: `scrollTop = 0` settled at 155 pixels. As an `li.message` the pin lands on the marker instead. `chat-message` is the class that draws a message, and every other `.message` lookup in that log also asks for a `data-message-id`, which a marker does not have.
 
 The same pin caused a second problem later: scrolling down from the very top snapped straight back up, even with every message already loaded and nothing left to fetch. Battle Log now stops that scroll event from reaching Foundry when there is nothing left to load.
 
-Two smaller ones from the same evening as the first. The list does not scroll, `div.chat-scroll` does, so reading `scrollTop` off the `ol` gives a constant zero and silently turns scroll restoring into nothing. And the log carries `theme-light` even when the interface is dark, so the marker ink follows an ancestor carrying `theme-dark` rather than the log's own class, or it comes out near black on a near black card.
+Two smaller ones from the same evening as the first. The list does not scroll, `div.chat-scroll` does, so reading `scrollTop` off the `ol` gives a constant zero and silently turns scroll restoring into nothing. And the log carries `theme-light` even when the interface is dark, so the marker ink follows an ancestor carrying `theme-dark` rather than the log's own class, or it comes out near black on a near black message.
 
 ## Limitation Notes
 
