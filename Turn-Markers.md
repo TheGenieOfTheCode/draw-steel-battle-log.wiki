@@ -38,6 +38,15 @@ A choice made by hand outranks the automatic folding from then on. Choices live 
 
 **The fold map is cached in memory on first read.** Writing `localStorage` after that does nothing until a reload, which matters when scripting the module rather than clicking it.
 
+## Right-click menu
+
+The Director can right-click any marker for two options:
+
+- **Delete Marker** removes the marker together with its other half, start and end, so the log never shows one without the other. The messages under it stay where they are.
+- **Delete Contained Messages** deletes every chat message inside that turn, round or combat, along with its Resource Log and Effect Log lines. It asks first and says how many it will remove, because it cannot be undone.
+
+An end marker only shows when its start is still there. Clearing chat in the middle of a fight no longer leaves a lone **Combat Ends** with no **Draw Steel!** above it.
+
 ## Empty sections
 
 A round nobody spoke in would otherwise leave a heading with nothing under it. Empty rounds and encounters are dropped from the **record** once they close, at load and at combat end.
