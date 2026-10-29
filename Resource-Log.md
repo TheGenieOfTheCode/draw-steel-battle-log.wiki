@@ -67,11 +67,13 @@ Lines never move once they're drawn.
 
 Hero Token spends never merge. Gifts merge with gifts. A Stamina gain within four seconds of spending a Recovery joins the Recovery's line as its heal.
 
+Healing never merges into damage, or damage into healing, so a heal right after a hit gets its own line. The exception is an undo: when a hit is undone and the Stamina goes back exactly as it was, both lines are removed. That works for Draw Steel: Target Damage's undo and for undos from Combat Tools, as long as nothing else changed that creature's Stamina in between.
+
 ## Who sees what
 
 Players only see how much a monster's Stamina changed, not what it was before or after. The Director can turn on **Show Monster Stamina to Players** to show them the full numbers. Everything else, players see in full.
 
-The heart beside Export Chat Log hides the log for you, and only for you. Pressed means hidden.
+The [chat tabs](Chat-Tabs) choose whether you see the lines, for you only: the Logs tab shows only log lines, and the Chat tab hides them.
 
 Hovering a line gives the Director two buttons: hide it from the players, or delete it.
 
@@ -84,7 +86,9 @@ Some chat messages only announce a resource change, which the log already shows.
 
 Both are on by default.
 
-A hidden message comes back whenever its line doesn't show: with the logs hidden, with the line hidden or deleted, or when nothing was logged, outside of combat for example. A line remembers the messages it stands in for, so deleting one of them takes its share off the line, or removes the line if nothing is left.
+Recurring damage from [Draw Steel: Combat Tools](https://github.com/TheGenieOfTheCode/draw-steel-combat-tools) is hidden behind the Stamina line it caused, with no setting needed.
+
+A hidden message comes back whenever its line doesn't show: with the line hidden or deleted, or when nothing was logged, outside of combat for example. A line remembers the messages it stands in for, so deleting one of them takes its share off the line, or removes the line if nothing is left.
 
 When Resources UI's own undo button takes a gain back, through [Draw Steel: Combat Tools](https://github.com/TheGenieOfTheCode/draw-steel-combat-tools), the resource is refunded and its message is deleted, which removes the line with it.
 
@@ -115,3 +119,11 @@ actor.system.takeDamage(amount, { type, dsbl: { source: { actorUuid, tokenUuid, 
 ```
 
 `ability` is the name shown before "from". Any of the three can be left out.
+
+To have an undo remove the hit's line along with its own, pass `dsblUndo: true` in the options of the update that puts the Stamina back:
+
+```js
+actor.update({ "system.stamina.value": before }, { dsblUndo: true });
+```
+
+For a squad, pass it on the update to the combatant group's `system.staminaValue`.

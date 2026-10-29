@@ -36,7 +36,7 @@ Nothing folds while it is still happening. The active turn stays open, as does t
 
 A choice made by hand outranks the automatic folding from then on. Choices live in `localStorage` under `turnFolds`, capped so the map cannot grow without limit.
 
-Foundry loads older messages whenever you scroll to the top of the chat, and opening a folded turn near the top can set that off too. With **Load Older Messages** on **With a button**, the default, they only load when you click the **Load older messages** row at the top, so fewer messages stay loaded and the chat stays quick. **On scroll** keeps Foundry's own behaviour. Everyone sets this for themselves.
+Foundry loads older messages whenever you scroll to the top of the chat, and opening a folded turn near the top can set that off too. With **Load Older Messages** on **With a Button**, the default, they only load when you click the **Load older messages** row at the top, so fewer messages stay loaded and the chat stays quick. **On Scroll** keeps Foundry's own behaviour. Everyone sets this for themselves.
 
 **The fold map is cached in memory on first read.** Writing `localStorage` after that does nothing until a reload, which matters when scripting the module rather than clicking it.
 

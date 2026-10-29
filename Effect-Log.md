@@ -16,6 +16,8 @@ The Effect Log puts a line in chat when a condition or effect starts on a creatu
 - Conditions and effects placed on a creature. Passive effects that come from a creature's own items are not logged.
 - Winded, on heroes and on monsters that aren't minions.
 - Dying, on heroes only.
+- Forced movement and falls, with [Draw Steel: Combat Tools](https://github.com/TheGenieOfTheCode/draw-steel-combat-tools) 1.2.7 or later. See [below](#forced-movement-and-falls).
+- Moves other modules log through Battle Log's [API](#logging-moves).
 
 Dead is never logged, since [Draw Steel: Death Tracker](https://github.com/TheGenieOfTheCode/draw-steel-death-tracker) announces deaths, and minions never get Winded lines.
 
@@ -37,6 +39,16 @@ The same effect from the same source landing on several minions of the same type
 - **cleansed**: an ability cleansed it, through [Draw Steel: Combat Tools](https://github.com/TheGenieOfTheCode/draw-steel-combat-tools).
 - **turned off**: it was disabled. Turning it back on starts a new line marked **turned back on**.
 
+## Forced movement and falls
+
+Forced movement and falls from Combat Tools get a line each, and the chat message they come from is hidden behind it.
+
+A forced movement line shows the creature, an arrow for the kind of move, the move's name and distance, for example "Push 3", and a small token of whoever moved it. A vertical move shows an up arrow and the vertical name. When one move shifts several creatures they share a line, and different distances read "Slide 2 / 3". Hovering the line shows what the chat message said.
+
+The **Undo the Move** button on the line undoes the move the same way the chat message's own Undo button does. It is there for the Director and for whoever made the move, and works while that chat message is loaded in the chat. Undoing adds a second line marked **undone**.
+
+A fall reads **Fall** and the distance, with a down arrow. Hovering it lists what changed the fall, taken from the fall's chat message. A fall line has no Undo button.
+
 ## Mistakes don't stay in the log
 
 An effect added and removed again within two seconds leaves no lines at all, so a misclick and its correction disappear.
@@ -49,9 +61,11 @@ Effects on the heroes are shown to everyone.
 
 On monsters, players see conditions, and effects that came from an ability. Anything else on a monster, like a custom effect the Director made, is shown to the Director only.
 
+Effects a module keeps for its own bookkeeping, like Combat Tools' expiry reminders, are logged for the Director only.
+
 Lines about a hidden creature start hidden from the players, as in the Resource Log, and hovering a line gives the Director the same two buttons: hide it from the players, or delete it.
 
-The heart beside Export Chat Log hides both logs for you, and only for you.
+The [chat tabs](Chat-Tabs) choose whether you see the lines, for you only: the Logs tab shows only log lines, and the Chat tab hides them.
 
 ## How it works
 
@@ -69,11 +83,63 @@ flags: { "draw-steel-ctlib": { noLog: true } }
 
 `flags["draw-steel-battle-log"].noLog` works too, but CTLib's scope is the safe choice, since Foundry only accepts flags for packages that are active.
 
+To log an effect for the Director only, set `gmOnly` instead. Its lines start hidden from the players:
+
+```js
+flags: { "draw-steel-ctlib": { gmOnly: true } }
+```
+
 To give an end line a reason, pass it when deleting:
 
 ```js
 effect.delete({ ctlib: { endReason: "cleansed" } });
 ```
+
+### Logging moves
+
+Battle Log's API is at `game.modules.get('draw-steel-battle-log').api`. It is set during `init`, so use it from `setup` or later. Its four functions give another module's movement log lines with tooltips and an **Undo the Move** button. Like every Effect Log line, they only show while the Effect Log is on, and are only logged during combat unless **Log Outside of Combat** is on.
+
+**Moves that post a chat message.** `registerMoveSource` tells Battle Log how to read your messages. The line then hides the message, as it does for Combat Tools.
+
+```js
+api.registerMoveSource({
+  flags: (message) => null,  // the move on this message, or null when the message isn't yours
+  undone: (changes) => false, // optional: true when this update to the message marks the move undone
+  html: (message) => "",      // optional: the HTML shown when hovering the line
+  undo: (message) => {},      // optional: undoes the move when the line's Undo the Move is clicked
+});
+```
+
+`flags` returns the move in the shape Combat Tools writes on its own messages:
+
+```js
+// one or more creatures moved
+{ isFmUndo: true, isUndone: false, isCombined: true, entries: [
+  { targetTokenId, targetSceneId, fmLog: { movement: "push", moved: 3, vertical: false, source: { src, tokenId, sceneId } } },
+] }
+
+// a fall
+{ fallLog: { fell: 4, targetTokenId, targetSceneId } }
+```
+
+`source` is the token shown for whoever made the move, and can be left out. The line's **Undo the Move** button calls your `undo`. The button shows for the Director and the message's author.
+
+**Moves without a chat message.** `logMove` adds a line and returns whether it did. Call it on the Director's client, since the log is kept in a world setting.
+
+```js
+api.logMove({ key, tokenUuid, action: "walk", moved: 5, strikes: [], blueprint: null });
+```
+
+- `key`: your own id for the move, used again to undo it.
+- `tokenUuid`: the token that moved.
+- `action`: the movement action, which picks the word: `walk` reads "Moved", then `shift`, `fly`, `climb`, `swim`, `burrow`, `crawl`, `jump` and `teleport`. Anything else reads "Moved".
+- `moved`: the distance in squares.
+- `strikes`: free strikes the move provoked, each `{ name, damage, src, tokenId, sceneId }`. The line counts them and shows each striker's token, and the tooltip lists them.
+- `blueprint`: anything you want handed back when the line is hovered.
+
+`registerMoveLog({ undo, html })` sets the two callbacks for these lines. `undo({ key, tokenUuid })` runs on the client of whoever clicks **Undo the Move**, which is shown to the Director and the token's owners, and only once `undo` is registered. `html(entry)` returns the tooltip's HTML for a line logged with a `blueprint`, which it finds in `entry.blueprint`.
+
+`markMoveUndone(key)` adds the **undone** line for that move. Call it on the Director's client. It returns `false` when there is no such move or it is already undone.
 
 ## Some annoying problems I ran into
 

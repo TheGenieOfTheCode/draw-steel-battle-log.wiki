@@ -6,3 +6,4 @@
 - [Clean Comms](Clean-Comms)
 - [Resource Log](Resource-Log)
 - [Effect Log](Effect-Log)
+- [Chat Tabs](Chat-Tabs)

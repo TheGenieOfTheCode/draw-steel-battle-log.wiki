@@ -1,6 +1,10 @@
 # Compact Abilities
 
-Two smaller features, both about the system's own messages rather than the log around them.
+Smaller features, all about the system's own messages rather than the log around them.
+
+## Compact Ability Details
+
+With **Compact Ability Details** on, an ability's details are laid out the way the book does: keywords and action type on one bold row, distance and target beneath. The text shrinks to fit the message, but no smaller than 12.5px. Past that, long lines wrap, so an ability with many keywords stays readable.
 
 ## Why the theme fix is needed
 
