@@ -39,7 +39,7 @@ When a hit breaks through Temporary Stamina into Stamina, it's one line, with a 
 
 A Recovery line shows the Stamina it healed.
 
-Squad minions share one Stamina pool, so their lines name the minion that was hit. A hit on several minions of the same type in a squad shows all of their portraits and reads in the plural, "Darts" rather than "Dart".
+Squad minions share one Stamina pool, so their lines name the minion that was hit. On Draw Steel 1.2, that's the minion whose section the damage was applied from. A hit on several minions of the same type in a squad shows all of their portraits and reads in the plural, "Darts" rather than "Dart".
 
 ## Where the numbers came from
 
@@ -67,7 +67,7 @@ Lines never move once they're drawn.
 
 Hero Token spends never merge. Gifts merge with gifts. A Stamina gain within four seconds of spending a Recovery joins the Recovery's line as its heal.
 
-Healing never merges into damage, or damage into healing, so a heal right after a hit gets its own line. The exception is an undo: when a hit is undone and the Stamina goes back exactly as it was, both lines are removed. That works for Draw Steel: Target Damage's undo and for undos from Combat Tools, as long as nothing else changed that creature's Stamina in between.
+Healing never merges into damage, or damage into healing, so a heal right after a hit gets its own line. The exception is an undo: when a hit is undone and the Stamina goes back exactly as it was, both lines are removed. That works for the undo button beside the system's apply button on Draw Steel 1.2, for Draw Steel: Target Damage's undo on Draw Steel 1.1 and for undos from Combat Tools, as long as nothing else changed that creature's Stamina in between.
 
 ## Who sees what
 
@@ -108,7 +108,7 @@ The tokens and damage type icons come from [Draw Steel: CTLib](https://github.co
 - **Malice is set twice at the start of combat.** `startCombat` sets it to the average Victories before the combat counts as started, and the first round then adds to it. The first write looked like it happened outside combat and wasn't logged, so the line read 1 → 6 instead of 0 → 6. Battle Log now notes when a combat is starting and folds both writes into one line.
 - **Clearing an empty chat clears nothing.** With only log lines left, Clear Chat Log has no messages to delete, so no deletion hook ever fires. Battle Log wraps the delete itself and clears the log whenever everything is deleted.
 - **Lines that moved made the log hard to read.** For a while a merge moved the line down below the newest message, so two quick +1s with a Hero Token message between them stayed one line. In practice lines kept jumping while you were reading, so now they only merge back to back and never move.
-- **The system's Stamina update doesn't know who dealt the damage.** Battle Log takes the dealer from wherever it can find one: the message behind the system's Apply button, the record Draw Steel: Target Damage keeps on its message (filled in just after the damage lands), and a `dsbl.source` option that other modules pass along with the damage (see below).
+- **The system's Stamina update doesn't know who dealt the damage.** Battle Log takes the dealer from wherever it can find one: the message behind the system's Apply button, the record Draw Steel: Target Damage keeps on its message on Draw Steel 1.1 (filled in just after the damage lands), the damage origin Draw Steel 1.2 passes along with damage applied from a target's section, and a `dsbl.source` option that other modules pass along with the damage (see below).
 
 ## For module developers
 

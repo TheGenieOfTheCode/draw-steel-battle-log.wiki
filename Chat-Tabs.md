@@ -13,7 +13,7 @@ Turn markers show in every tab.
 
 ## Ability lines in the Logs tab
 
-In the Logs tab, each ability used gets a short line with the user's portrait: "Khorisa used Brutal Slam". When Draw Steel: Target Damage lists targets on the chat message, they are named too: "Khorisa used Brutal Slam on Goblin Sniper".
+In the Logs tab, each ability used gets a short line with the user's portrait: "Khorisa used Brutal Slam". The targets are named too: "Khorisa used Brutal Slam on Goblin Sniper". On Draw Steel 1.2 they come from the target sections of the chat message, and on Draw Steel 1.1 from Draw Steel: Target Damage when it lists them.
 
 Click the line to see the full chat message. The chat switches to All, scrolls to the message and makes it flash.
 

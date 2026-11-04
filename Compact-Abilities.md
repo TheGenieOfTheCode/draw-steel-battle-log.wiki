@@ -24,7 +24,9 @@ This module redeclares the dark tokens on the chat messages whenever they sit in
 
 Clicking the name of an ability folds the message down to just its name. The state is remembered per person in `localStorage`, so it survives a reload, and it is forgotten when the message is deleted.
 
-Folding hides the description, the system's own use buttons, and the Target Damage panel if that module is present. A power roll result in the same message stays visible, because that is the part you are usually scrolling back to find.
+Folding hides the description, the system's own use buttons, and the Target Damage panel if that module is present on Draw Steel 1.1. A power roll result in the same message stays visible, because that is the part you are usually scrolling back to find.
+
+On Draw Steel 1.2, each target's section stays visible too, with its apply buttons. The **Apply All Damage** button from Draw Steel: CTLib sits with the use buttons, so it folds away with them.
 
 The clickable element is the embed's own `h5`, which gets a caret prepended and a class of its own. The caret is marked `inert` so a click always lands on the heading rather than the icon.
 
