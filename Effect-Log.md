@@ -47,7 +47,7 @@ A forced movement line shows the creature, an arrow for the kind of move, the mo
 
 The **Undo the Move** button on the line undoes the move the same way the chat message's own Undo button does. It is there for the Director and for whoever made the move, and works while that chat message is loaded in the chat. Undoing adds a second line marked **undone**.
 
-A fall reads **Fall** and the distance, with a down arrow. Hovering it lists what changed the fall, taken from the fall's chat message. A fall line has no Undo button.
+A fall reads **Fall** and the distance, with a down arrow. Hovering it lists what changed the fall, such as the Agility reduction, taken from the fall's chat message. With Combat Tools 2.2.2 or later, a fall line also has an edit button, which opens the system's Modify Fall, and an Undo button, since the falling chat message is hidden behind the line.
 
 ## Mistakes don't stay in the log
 
@@ -107,6 +107,7 @@ api.registerMoveSource({
   undone: (changes) => false, // optional: true when this update to the message marks the move undone
   html: (message) => "",      // optional: the HTML shown when hovering the line
   undo: (message) => {},      // optional: undoes the move when the line's Undo the Move is clicked
+  edit: (message) => {},      // optional: opens your editor for the move when the line's edit button is clicked
 });
 ```
 
@@ -119,7 +120,7 @@ api.registerMoveSource({
 ] }
 
 // a fall
-{ fallLog: { fell: 4, targetTokenId, targetSceneId } }
+{ fallLog: { fell: 4, targetTokenId, targetSceneId, lines: [] } } // lines: optional, shown when hovering the line
 ```
 
 `source` is the token shown for whoever made the move, and can be left out. The line's **Undo the Move** button calls your `undo`. The button shows for the Director and the message's author.

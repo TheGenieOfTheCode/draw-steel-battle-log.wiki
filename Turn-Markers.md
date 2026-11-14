@@ -49,6 +49,8 @@ The Director can right-click any marker for two options:
 
 An end marker only shows when its start is still there. Clearing chat in the middle of a fight no longer leaves a lone **Combat Ends** with no **Draw Steel!** above it.
 
+Clear Chat Log removes every turn marker along with the messages. To remove the markers and log lines but keep the messages, use **Clear Records** on a chat tab's right-click menu. See [Chat Tabs](Chat-Tabs#clear-records).
+
 ## Empty sections
 
 A round nobody spoke in would otherwise leave a heading with nothing under it. Empty rounds and encounters are dropped from the **record** once they close, at load and at combat end.

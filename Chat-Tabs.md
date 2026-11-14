@@ -11,6 +11,12 @@ Four tabs above the chat log choose what it shows: **All**, **Abilities**, **Log
 
 Turn markers show in every tab.
 
+## Clear Records
+
+The Director can right-click any tab and choose **Clear Records** to delete every Battle Log record: the Resource Log and Effect Log lines and all turn markers. The chat messages stay. It asks first, because it cannot be undone.
+
+Clear Chat Log clears the records too, whichever Director clears it.
+
 ## Ability lines in the Logs tab
 
 In the Logs tab, each ability used gets a short line with the user's portrait: "Khorisa used Brutal Slam". The targets are named too: "Khorisa used Brutal Slam on Goblin Sniper". On Draw Steel 1.2 they come from the target sections of the chat message, and on Draw Steel 1.1 from Draw Steel: Target Damage when it lists them.
