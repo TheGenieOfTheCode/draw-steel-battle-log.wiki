@@ -6,6 +6,7 @@ Notes on how this module works and why it is built the way it is. The [README](h
 
 - **[Turn Markers](Turn-Markers)** covers why the markers are drawn into the log rather than posted to it, how the Director decides where a line lands, and some annoying problems I ran into along the way.
 - **[Compact Abilities](Compact-Abilities)** covers the theme fix, why it is needed at all, and how folding a message works.
+- **[Target Damage Style](Target-Damage-Style)** covers the compact panel for the target sections of Draw Steel 1.2 messages, the modifier pills, and why the rows are the system's own sections.
 - **[Clean Comms](Clean-Comms)** covers the Speaking As row, one line messages, joining messages and highlighting names, and how a typed message's speaker gets changed.
 - **[Resource Log](Resource-Log)** covers what gets logged and how a line reads, who dealt the damage, merging, who sees what, where the automatic numbers come from, and the problems that came up.
 - **[Effect Log](Effect-Log)** covers which conditions and effects get logged, why a line says an effect ended, forced movement and falls, who sees what, and what other modules can use to keep their effects out or log their own moves.
@@ -15,7 +16,7 @@ In the module's settings tab, the book icon beside a heading or a setting opens 
 
 ## The shape of it
 
-The module does seven things.
+The module does eight things.
 
 1. It records where each turn, round and fight began, and draws lines into the chat log at those points. Nothing is posted and nothing is written onto anybody's messages.
 2. It redeclares the system's dark palette on the chat containers, so the messages follow your theme instead of a quirk of how the system scoped its own CSS.
@@ -24,6 +25,7 @@ The module does seven things.
 5. It records every change to a creature's resources during a fight, and draws a line for each into the chat log where it happened, the same way as the turn markers.
 6. It records when conditions and effects start and end on creatures, and when creatures are force moved or fall, and draws those lines the same way.
 7. It adds tabs above the chat log to show everything, only abilities, only the logs, or only talk.
+8. It can fold the target sections of Draw Steel 1.2 ability messages into the compact panel Target Damage used, with the modifiers as pills you can click.
 
 Everything a player sees is theirs alone, apart from the record of where the turns fell and the two logs, which the Director keeps on everybody's behalf.
 
