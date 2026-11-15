@@ -39,6 +39,7 @@ The panel sits under the ability, in place of its target sections:
 - **Targets**, with who is targeting underneath, such as "Dwarf Fury targeting (AoE)", and **Update Targets** beside it.
 - **Apply All**, with its undo.
 - One shared roll, when every target rolled the same total and tier, as an area ability usually does.
+- A **Global** row of pills, when the ability has more than one target: the power roll modifiers that apply to every target, such as **+1 Bane · Weakened**. Click one to switch it for every target that is not applied yet. With Combat Tools, they are set in **Modify Power Roll (Global)**.
 - One row per target. A squad's minions sit together in a group you can fold, with its own apply and undo.
 
 Each row shows the target's picture and name, one narrow quick button for each line in the row (damage, forced movement and each effect), the three dots menu and an arrow. The name gets shorter to make room for the buttons. A quick button does the same as the line it copies and shows the same tooltip; once that line has been applied, it shows a checkmark and can't be clicked until you undo it. Click the row to open it. A message with a single target opens it for you; with more, they start folded. What you open stays open while you play, even when the message changes, until you reload.
@@ -58,6 +59,8 @@ With Combat Tools, a target whose result was modified has its name underlined. H
 ## Pills
 
 A pill is one modifier, named the way its window names it, such as **+1 Edge · Flanking** or **+1 Bane · Cover**. Hover a pill to see where it came from: the tooltip names it, and the creature it came from lights up on the map, with a line to the target.
+
+Global modifiers also show in each target's row, faded and dotted. Clicking one there switches it for that target only.
 
 Click a pill to switch it off, and again to switch it back on. It is the same switch as in the modify window: the roll, tier and damage are worked out again, and the window shows the change. A pill that is off is struck through. The pills of a result that has been applied are locked until you undo it.
 
