@@ -23,6 +23,10 @@ Dead is never logged, since [Draw Steel: Death Tracker](https://github.com/TheGe
 
 Only during combat, unless the Director turns on **Log Outside of Combat**, the same setting the Resource Log uses.
 
+## Trigger Log
+
+With [Draw Steel: Triggers](https://github.com/TheGenieOfTheCode/draw-steel-triggers), the **Trigger Log** setting turns declined triggers into lines too, in place of their **Trigger Declined** chat messages. Triggers declined at the same moment, such as several heroes passing on the same strike, share one line with each owner's face, and the tooltip lists who declined what. Each person sees only the declines they could see before: the Director sees all of them, and a player sees their own heroes'. Turn it off and the chat messages come back.
+
 ## Reading a line
 
 A plus starts an effect and a minus ends it. From left to right: the creature's portrait and name, the effect's icon and name, and on an end line, why it ended.
